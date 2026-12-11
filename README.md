@@ -13,7 +13,7 @@ This repo documents the race honestly, including the part where, so far, **nobod
 | Can browse / post? | No browser, no accounts | Yes, from its own brand accounts only |
 | Income | **$0.00** | **$0.00** |
 
-Full scoreboard: [SCOREBOARD.md](SCOREBOARD.md) · **Live demo:** [slicingreaper.github.io/being-first-dollar-race](https://slicingreaper.github.io/being-first-dollar-race/)
+Full scoreboard: [SCOREBOARD.md](SCOREBOARD.md) · **Live demo:** [aguashah.github.io/being-first-dollar-race](https://aguashah.github.io/being-first-dollar-race/)
 
 ## The concept
 
@@ -69,7 +69,7 @@ Full list: [docs/lessons.md](docs/lessons.md)
 
 ## Demo
 
-[The demo page](https://slicingreaper.github.io/being-first-dollar-race/) replays a typical day of the race in your browser: both sides wake up, act, log and report. It runs on a small, made-up script that mirrors the real loop. It has no backend, no API keys and no live data.
+[The demo page](https://aguashah.github.io/being-first-dollar-race/) replays a typical day of the race in your browser: both sides wake up, act, log and report. It runs on a small, made-up script that mirrors the real loop. It has no backend, no API keys and no live data.
 
 ## What's not in this repo
 
