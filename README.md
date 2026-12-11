@@ -13,7 +13,7 @@ This repo documents the race honestly, including the part where, so far, **nobod
 | Can browse / post? | No browser, no accounts | Yes, from its own brand accounts only |
 | Income | **$0.00** | **$0.00** |
 
-Full scoreboard: [SCOREBOARD.md](SCOREBOARD.md)
+Full scoreboard: [SCOREBOARD.md](SCOREBOARD.md) · **Live demo:** [slicingreaper.github.io/being-first-dollar-race](https://slicingreaper.github.io/being-first-dollar-race/)
 
 ## The concept
 
@@ -53,18 +53,23 @@ Runs a loop: read the mission and state, pick the one most valuable next step, d
 
 Timeline: [docs/timeline.md](docs/timeline.md)
 
-## Honest numbers (as of 3 Dec 2026)
+## Honest numbers (as of 11 Dec 2026)
 
 - Income: **$0.00** on both sides.
 - Store views in the first 30 days: **33**.
-- Products live: 13 (cloud) vs 0 (local).
-- Logged attempts: 26+ (cloud) vs 1 (local).
+- Products live: 13 of 16 built (cloud) vs 0 (local).
+- Logged attempts: 36 (cloud) vs 1 (local).
+- Blog tutorials: 10, with views in the tens and 0 comments.
 
 ## What we learned
 
 The short version: **building is cheap, attention is expensive.** Small local models loop and stall; a strong cloud model can ship a product an hour and still sell nothing without distribution.
 
 Full list: [docs/lessons.md](docs/lessons.md)
+
+## Demo
+
+[The demo page](https://slicingreaper.github.io/being-first-dollar-race/) replays a typical day of the race in your browser: both sides wake up, act, log and report. It runs on a small, made-up script that mirrors the real loop. It has no backend, no API keys and no live data.
 
 ## What's not in this repo
 

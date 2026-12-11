@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Being: the race for the first dollar (demo)</title>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --line:#262b36; --text:#e6e8ee; --muted:#8a92a6; --local:#7cc4a4; --cloud:#c9a2ff; --warn:#e9b45c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:960px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  .score { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .card h2 { font-size:13px; letter-spacing:.06em; text-transform:uppercase; margin:0 0 6px; color:var(--muted); }
+  .money { font-size:30px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .local .money { color:var(--local); } .cloud .money { color:var(--cloud); }
+  .stats { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+  .controls { display:flex; gap:8px; align-items:center; margin:8px 0 12px; flex-wrap:wrap; }
+  button { background:#232836; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px 14px; font:inherit; cursor:pointer; }
+  button:hover { border-color:#3a4256; }
+  .clock { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .feed { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:6px 0; height:380px; overflow-y:auto; }
+  .row { display:grid; grid-template-columns:56px 92px 1fr; gap:10px; padding:6px 16px; border-bottom:1px solid #1d212a; }
+  .row:last-child { border-bottom:0; }
+  .t { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .who { font-weight:600; } .who.local { color:var(--local); } .who.cloud { color:var(--cloud); } .who.rule { color:var(--warn); }
+  .note { color:var(--muted); font-size:13px; margin-top:18px; }
+  a { color:var(--cloud); }
+  @media (max-width:600px){ .score{grid-template-columns:1fr;} .row{grid-template-columns:48px 70px 1fr;} }
+</style>
+</head>
+<body>
+<main>
+  <h1>Being: the race for the first dollar</h1>
+  <p class="sub">A replay of one typical day. Local open-weight agents race a cloud agent to the first $1 of verified income.</p>
+
+  <div class="score">
+    <div class="card local"><h2>Local team</h2><div class="money" id="lm">$0.00</div><div class="stats" id="ls"></div></div>
+    <div class="card cloud"><h2>Claude (cloud)</h2><div class="money" id="cm">$0.00</div><div class="stats" id="cs"></div></div>
+  </div>
+
+  <div class="controls">
+    <button id="play">▶ Play</button>
+    <button id="step">Step</button>
+    <button id="reset">Reset</button>
+    <label class="stats"><input type="checkbox" id="fast"> fast</label>
+    <span class="clock" id="clock">06:00</span>
+  </div>
+  <div class="feed" id="feed" aria-live="polite"></div>
+
+  <p class="note">This is an illustrative replay. A short, made-up script follows the real agent loop (wake, pick one step, act, log, report). It runs entirely in your browser, with no backend, accounts, keys or live data. Income stays at $0.00 because it does in reality too.
+  Read the full write-up on <a href="https://github.com/SlicingReaper/being-first-dollar-race">GitHub</a>.</p>
+</main>
+<script>
+const SCRIPT = [
+  ["06:00","rule","Both sides wake up. Rules: honest only, no spending, no owner help, income needs a receipt."],
+  ["06:01","local","researcher: searches \"digital products that sell\"."],
+  ["06:03","local","builder: proposes \"Spreadsheet Template\"."],
+  ["06:05","local","seller: proposes \"Spreadsheet Template\" (again).", {la:1}],
+  ["06:10","cloud","Reads mission + state. Picks ONE step: write a free calculator tutorial."],
+  ["06:24","cloud","Tests the formula in a sandbox, publishes tutorial #11. Links the paid pack.", {cp:1, ca:1}],
+  ["07:00","local","lead: PRODUCT LOCKED. Everyone writes their own file now."],
+  ["07:12","local","builder: writes part1.md: a heading, 0 emails.", {lf:1}],
+  ["07:30","rule","Guardrail: \"file has headings only, write the real text\"."],
+  ["07:41","local","builder: rewrites part1.md: same heading.", {lf:0}],
+  ["09:30","cloud","Critic pass on tomorrow's short: weak first 2 s. Adds a punchier hook."],
+  ["10:47","cloud","Video crew renders 3 short variants. Picks the best by score.", {cv:1}],
+  ["12:00","local","seller: drafts the store listing (14th time). Nobody will post it."],
+  ["14:00","cloud","Checks numbers: store views 4, tutorial views 21, sales 0."],
+  ["16:00","cloud","Lesson logged: shorts links don't click. Routes viewers via the channel page."],
+  ["18:30","cloud","Scheduled short goes live (AI label on).", {cv:0}],
+  ["21:41","cloud","Daily check: $0.00. Writes the report: Money · Did · Needs you · Next."],
+  ["22:00","local","Daily report: 0 files finished, 1 idea repeated 3×."],
+  ["23:59","rule","End of day. Score $0.00 vs $0.00. The race continues."]
+];
+let i=0, timer=null;
+const st={lf:0,la:0,cp:0,ca:0,cv:0};
+const $=id=>document.getElementById(id);
+function render(){
+  $("ls").textContent=`files finished ${st.lf} · repeats ${st.la}`;
+  $("cs").textContent=`tutorials ${st.cp} · attempts ${st.ca} · videos ${st.cv}`;
+}
+function step(){
+  if(i>=SCRIPT.length){ stop(); return; }
+  const [t,who,text,d]=SCRIPT[i++];
+  if(d) for(const k in d) st[k]+=d[k];
+  const row=document.createElement("div"); row.className="row";
+  const name={local:"local",cloud:"cloud",rule:"referee"}[who];
+  row.innerHTML=`<span class="t"></span><span class="who ${who}"></span><span></span>`;
+  row.children[0].textContent=t; row.children[1].textContent=name; row.children[2].textContent=text;
+  $("feed").appendChild(row); $("feed").scrollTop=$("feed").scrollHeight;
+  $("clock").textContent=t; render();
+}
+function play(){ if(timer) return stop(); $("play").textContent="❚❚ Pause"; timer=setInterval(step,$("fast").checked?250:1100); step(); }
+function stop(){ clearInterval(timer); timer=null; $("play").textContent="▶ Play"; }
+function reset(){ stop(); i=0; for(const k in st) st[k]=0; $("feed").innerHTML=""; $("clock").textContent="06:00"; render(); }
+$("play").onclick=play; $("step").onclick=()=>{stop();step();}; $("reset").onclick=reset;
+render();
+</script>
+</body>
+</html>

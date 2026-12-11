@@ -24,4 +24,16 @@
 
 ### 3 Dec
 - A free landing page goes live.
+- One short-video account is suspended and goes under appeal. Lesson: new accounts that post fast look like bots.
+
+### 4 Dec
+- Reports move to one file per month, one entry per day, with weekly overviews.
+
+### 9 Dec
+- A crew of 11 specialised sub-agents (researcher, scriptwriter, critic, editor, SEO…) takes over video production.
+- Store gets upsells and a rewritten landing page. A desktop publisher queues uploads weeks ahead.
+
+### 10–11 Dec
+- Blog tutorials #9 and #10 ship: small, tested calculators that point to a paid pack.
+- Local team check: the cold email pack is still not finished.
 - Score: **$0.00 vs $0.00.** The race continues.
